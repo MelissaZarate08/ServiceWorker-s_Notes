@@ -1,0 +1,104 @@
+:root{
+  --bg:#071026;
+  --card:#0f1722;
+  --muted:#94a3b8;
+  --accent:#2b6cb0;
+  --text:#e6eef8;
+  --radius:12px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, var(--bg) 0%, #031023 100%);
+  color:var(--text);
+  min-height:100vh;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:24px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{margin:0;font-size:1.6rem}
+.icon{font-size:1.6rem}
+
+.btn{
+  border:0;
+  padding:8px 12px;
+  border-radius:8px;
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+}
+.btn.primary{
+  background:linear-gradient(180deg,var(--accent),#1d4e89);
+  box-shadow:0 6px 18px rgba(43,108,176,0.15);
+  color:white;
+  font-weight:600;
+}
+
+.container{padding:16px 24px 60px}
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap:18px;
+}
+
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:18px;
+  border-radius:var(--radius);
+  border:1px solid rgba(255,255,255,0.03);
+  min-height:160px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.card h3{margin:0 0 6px 0;font-size:1.1rem}
+.card .date{font-size:0.9rem;color:var(--muted);margin-bottom:10px}
+.card p{color:var(--muted);margin:0 0 12px 0;white-space:pre-wrap}
+
+.card .actions{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.action{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:0.95rem;
+  color:var(--muted);
+  cursor:pointer;
+}
+.action .icon{opacity:0.9}
+
+.modal{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.5);padding:16px;
+}
+.modal.hidden{display:none}
+.modal-content{
+  background:var(--card);padding:18px;border-radius:12px;width:100%;max-width:640px;
+}
+.modal-content input, .modal-content textarea{
+  width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.03);
+  background:transparent;color:var(--text);
+}
+.modal-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:8px}
+
+.offline-page{padding:40px;text-align:center}
+.noscript{padding:16px;background:#2b2929;color:white;border-radius:8px;margin:16px}
+
+@media(max-width:520px){
+  .grid{grid-template-columns:1fr}
+}
+
+.conn{padding:6px 8px;border-radius:8px;font-weight:600}
+.conn.online{background:rgba(34,197,94,0.12);color:#86efac}
+.conn.offline{background:rgba(245,158,11,0.12);color:#f59e0b}
+

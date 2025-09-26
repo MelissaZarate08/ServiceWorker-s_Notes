@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bloc de notas</title>
+  <link rel="stylesheet" href="./src/styles/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <span id="conn-status" class="conn online">ONLINE</span>
+    <div class="brand">
+      <span class="icon">🗒️</span>
+      <h1>NoteMel</h1>
+    </div>
+    <div class="controls">
+      <button id="new-note-btn" class="btn primary">+ Nueva Nota</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="notes-grid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <div id="modal-container"></div>
+  
+
+  <script src="./src/js/app-core.js"></script>
+  <script src="./src/js/app-ui.js"></script>
+
+</body>
+</html>
